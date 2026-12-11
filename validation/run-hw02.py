@@ -3,10 +3,10 @@ from pathlib import Path
 import nbformat
 from nbclient import NotebookClient
 root=Path.cwd();path=root/'hw/hw02/hw02.ipynb';original=nbformat.read(path,as_version=4)
-selected={'q1a','q1b','q2a','q2b','q5a','q5b','q6','q7','q8'}
+selected={'q1a','q1b','q2a','q2b','q5a','q5b','q6','q7','q8','q4c'}
 nb=nbformat.from_dict(original)
 # Part 4 needs external source data and lecture context; it remains explicitly incomplete.
-nb.cells=[c for i,c in enumerate(nb.cells) if i<32 or 65<=i<=98]
+nb.cells=[c for i,c in enumerate(nb.cells) if i<32 or i in [55,56] or 65<=i<=98]
 tests={k:v for k,v in original.metadata.otter.tests.items() if k in selected}
 assert set(tests)==selected
 strict="import doctest\n_original_tests="+repr(tests)+"\n"+"""
@@ -39,4 +39,4 @@ finally:
 for c in nb.cells:
  for out in c.get('outputs',[]):
   if out.output_type=='stream':print(out.text)
-print('HW02_PARTS_1_2_5_6_7_8_ONLY; Q3 and Q4 incomplete')
+print('HW02_PARTS_1_2_5_6_7_8_ONLY; Q3 and Q4a/b/d/e/f incomplete')
