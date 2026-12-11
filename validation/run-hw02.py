@@ -22,7 +22,17 @@ for _name,_test in _original_tests.items():
 assert _failures==0,(_failures,_attempted)
 print('DATA100_HW02_PROGRAMMING_SUBSET_PASSED',_attempted)
 """
-nb.cells.append(nbformat.v4.new_code_cell(strict))
+import re
+cells=[]
+for cell in nb.cells:
+ cells.append(cell)
+ if cell.cell_type=='code':
+  match=re.search(r'grader\.check\(["\']([^"\']+)["\']\)',cell.source)
+  if match and match.group(1) in tests:
+   single={match.group(1):tests[match.group(1)]}
+   source=strict.replace(repr(tests),repr(single))
+   cells.append(nbformat.v4.new_code_cell(source))
+nb.cells=cells
 try:NotebookClient(nb,timeout=240,kernel_name='python3',resources={'metadata':{'path':str(path.parent)}}).execute()
 finally:
  (root/'output').mkdir(exist_ok=True);nbformat.write(nb,root/'output/hw02-partial-executed.ipynb')
