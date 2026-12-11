@@ -1,0 +1,32 @@
+import json
+from pathlib import Path
+import nbformat
+from nbclient import NotebookClient
+root=Path.cwd();path=root/'hw/hw02/hw02.ipynb';original=nbformat.read(path,as_version=4)
+selected={'q1a','q1b','q2a','q2b','q5a','q5b','q6','q7','q8'}
+nb=nbformat.from_dict(original)
+# Part 4 needs external source data and lecture context; it remains explicitly incomplete.
+nb.cells=[c for i,c in enumerate(nb.cells) if i<32 or 65<=i<=98]
+tests={k:v for k,v in original.metadata.otter.tests.items() if k in selected}
+assert set(tests)==selected
+strict="import doctest\n_original_tests="+repr(tests)+"\n"+"""
+_failures=0
+_attempted=0
+for _name,_test in _original_tests.items():
+ for _suite in _test['suites']:
+  assert _suite.get('type')=='doctest'
+  for _index,_case in enumerate(_suite['cases']):
+   _runner=doctest.DocTestRunner(verbose=True)
+   _doc=doctest.DocTestParser().get_doctest(_case['code'],globals(),_name+str(_index),None,0)
+   _result=_runner.run(_doc);_failures+=_result.failed;_attempted+=_result.attempted
+assert _failures==0,(_failures,_attempted)
+print('DATA100_HW02_PROGRAMMING_SUBSET_PASSED',_attempted)
+"""
+nb.cells.append(nbformat.v4.new_code_cell(strict))
+try:NotebookClient(nb,timeout=240,kernel_name='python3',resources={'metadata':{'path':str(path.parent)}}).execute()
+finally:
+ (root/'output').mkdir(exist_ok=True);nbformat.write(nb,root/'output/hw02-partial-executed.ipynb')
+for c in nb.cells:
+ for out in c.get('outputs',[]):
+  if out.output_type=='stream':print(out.text)
+print('HW02_PARTS_1_2_5_6_7_8_ONLY; Q3 and Q4 incomplete')
