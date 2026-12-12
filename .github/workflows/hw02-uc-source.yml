@@ -1,5 +1,8 @@
 name: Inspect official UC HW02 source
 on:
+  push:
+    branches: [edidada/data100-hw02]
+    paths: [.github/workflows/hw02-uc-source.yml]
   workflow_dispatch:
 permissions:
   contents: read
