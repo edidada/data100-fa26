@@ -7,5 +7,7 @@ async page => {
   await page.waitForTimeout(15000);
   await page.getByRole('button', {name: 'Download', exact: true}).click();
   await page.waitForTimeout(1000);
+  await page.getByRole('menuitem', {name: 'Crosstab', exact: true}).click();
+  await page.waitForTimeout(2000);
   return {title: await page.title(), url: page.url()};
 }
