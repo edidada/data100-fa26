@@ -8,7 +8,7 @@ nb=nbformat.from_dict(original)
 # Execute the original assignment through all programming questions.
 nb.cells=[c for i,c in enumerate(nb.cells) if i<=98]
 tests={k:v for k,v in original.metadata.otter.tests.items() if k in selected}
-assert set(tests)==selected
+assert set(tests)==selected==set(original.metadata.otter.tests)
 strict="import doctest\n_original_tests="+repr(tests)+"\n"+"""
 _failures=0
 _attempted=0
@@ -27,7 +27,7 @@ cells=[]
 for cell in nb.cells:
  if cell.cell_type=='code' and "school_enrollment = (" in cell.source:
   cells.append(nbformat.v4.new_code_cell("""_school_totals=q4c.filter((pl.col('AggregateLevel')=='S') & (pl.col('ReportingCategory')=='TA'))
-print('CDE_DUPLICATE_SCHOOL_KEYS',_school_totals.filter(pl.col('SchoolCode').is_duplicated()).to_dicts())
+print('CDE_DUPLICATE_SCHOOL_KEYS',_school_totals.filter(pl.col('SchoolCode').is_duplicated()).group_by('SchoolCode','SchoolName').len().to_dicts())
 """))
  cells.append(cell)
  if cell.cell_type=='code':
