@@ -39,4 +39,4 @@ finally:
 for c in nb.cells:
  for out in c.get('outputs',[]):
   if out.output_type=='stream':print(out.text)
-print('HW02_PARTS_1_2_5_6_7_8_ONLY; Q3 and Q4a/b/d/e/f incomplete')
+print('HW02_PARTS_1_2_5_6_7_8_ONLY; Q3 and Q4d/e are written drafts, not manually graded; Q4a/b/f incomplete')
