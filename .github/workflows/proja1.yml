@@ -1,0 +1,32 @@
+name: Data100 Project A1 permitted subset
+on:
+  push:
+    branches: [edidada/data100-proja1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  permitted-subset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install 'polars>=1.35,<2' numpy matplotlib seaborn pandas pyarrow nbclient ipykernel
+          python -m pip freeze > dependencies.txt
+      - shell: bash
+        run: |
+          set -euo pipefail
+          python validation/run-proja1.py 2>&1 | tee proja1.log
+          grep -q '^PROJA1_PERMITTED_SUBSET_EXECUTED' proja1.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: data100-proja1-permitted-evidence
+          path: |
+            output/
+            proja1.log
+            dependencies.txt
