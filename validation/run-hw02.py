@@ -25,6 +25,10 @@ print('DATA100_HW02_PROGRAMMING_SUBSET_PASSED',_attempted)
 import re
 cells=[]
 for cell in nb.cells:
+ if cell.cell_type=='code' and "school_enrollment = (" in cell.source:
+  cells.append(nbformat.v4.new_code_cell("""_school_totals=q4c.filter((pl.col('AggregateLevel')=='S') & (pl.col('ReportingCategory')=='TA'))
+print('CDE_DUPLICATE_SCHOOL_KEYS',_school_totals.filter(pl.col('SchoolCode').is_duplicated()).to_dicts())
+"""))
  cells.append(cell)
  if cell.cell_type=='code':
   match=re.search(r'grader\.check\(["\']([^"\']+)["\']\)',cell.source)
