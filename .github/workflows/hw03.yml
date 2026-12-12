@@ -27,7 +27,7 @@ jobs:
           python -m pip freeze > dependencies.txt
       - run: |
           python validation/run-hw03.py 2>&1 | tee hw03.log
-          grep -q '^HW03_Q1_Q2_Q3_PROGRAMMING_EXECUTED' hw03.log
+          grep -q '^HW03_ALL_ORIGINAL_CHECKS_EXECUTED' hw03.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

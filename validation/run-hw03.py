@@ -5,11 +5,11 @@ from nbclient import NotebookClient
 root = Path.cwd()
 path = root / 'hw/hw03/hw03.ipynb'
 original = nbformat.read(path, as_version=4)
-tests = {k:v for k,v in original.metadata.otter.tests.items() if k != 'q4'}
+tests = dict(original.metadata.otter.tests)
 nb = nbformat.from_dict(original)
 cells = []
 for i, cell in enumerate(nb.cells):
-    if i > 96:
+    if i > 97:
         break
     cells.append(cell)
     if i == 93:
@@ -36,6 +36,8 @@ assert _failures == 0, (_test['name'], _failures, _attempted)
 print('DATA100_HW03_ORIGINAL_CHECK', _test['name'], _attempted)
 """
         cells.append(nbformat.v4.new_code_cell(source))
+    if i == 57:
+        cells.append(nbformat.v4.new_code_cell("assert results[0]['score'] < 0.8, results; print('HW03_LOW_CONFIDENCE_VERIFIED', results)"))
     if i in [49, 68, 80, 84]:
         cells.append(nbformat.v4.new_code_cell("plt.gcf().savefig(" + repr(str(root/'output'/('hw03-cell-'+str(i)+'.png'))) + ", bbox_inches='tight', dpi=140)"))
         cells.append(nbformat.v4.new_code_cell("plt.close('all')"))
@@ -57,4 +59,4 @@ finally:
         for output in cell.get('outputs', []):
             if output.output_type == 'stream':
                 print(output.text)
-print('HW03_Q1_Q2_Q3_PROGRAMMING_EXECUTED; written drafts and Q4 incomplete')
+print('HW03_ALL_ORIGINAL_CHECKS_EXECUTED; written drafts ungraded, formal submission incomplete')
