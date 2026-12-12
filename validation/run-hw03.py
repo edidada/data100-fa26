@@ -34,10 +34,13 @@ print('DATA100_HW03_ORIGINAL_CHECK', _test['name'], _attempted)
         cells.append(nbformat.v4.new_code_cell(source))
     if i in [49, 68, 80, 84]:
         cells.append(nbformat.v4.new_code_cell("plt.gcf().savefig(" + repr(str(root/'output'/('hw03-cell-'+str(i)+'.png'))) + ", bbox_inches='tight', dpi=140)"))
+        cells.append(nbformat.v4.new_code_cell("plt.close('all')"))
 cells.append(nbformat.v4.new_code_cell("""print('HW03_TOPIC_COUNTS',quarterly_topic_counts.to_dicts())
 print('HW03_SENTIMENT_TOP',top_positive.to_dicts(),top_negative.to_dicts())
 print('HW03_QUARTER_SENTIMENT',all_topic_qtr_avg_sentiments.to_dicts())
-_candidates=['The movie was neither good nor bad.', 'It was okay, I suppose.', 'This is a movie.', 'I am not sure how I feel about this.', 'It was average.']
+_candidates=['The movie was good and bad.', 'I liked the beginning but disliked the ending.', 'The result was acceptable.', 'Yes and no.', 'Not bad, not good.', 'The table is made of wood.', 'Good bad.', 'This is neither a recommendation nor a warning.']
+_candidates += ['The movie was '+a+' but '+b+'.' for a in ['good','bad','great','terrible','fine','boring','interesting','average'] for b in ['good','bad','fine','boring','interesting','average']]
+
 print('HW03_AMBIGUOUS_SENTENCES',list(zip(_candidates,sentiment_analysis(_candidates))))
 """))
 nb.cells = cells
