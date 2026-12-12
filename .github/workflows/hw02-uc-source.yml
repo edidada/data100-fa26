@@ -30,10 +30,10 @@ jobs:
           playwright-cli snapshot | tee output/playwright/snapshot.txt
           playwright-cli run-code "$(cat validation/inspect-uc-counts.js)" | tee output/playwright/counts-page.txt
           playwright-cli snapshot | tee output/playwright/counts-snapshot.txt
-          if grep -q "### Error" output/playwright/counts-page.txt; then exit 1; fi
           playwright-cli screenshot --filename=output/playwright/uc-source.png
           playwright-cli network | tee output/playwright/network.txt
           cp -r .playwright-cli output/playwright/cli-state
+          if grep -q "### Error" output/playwright/counts-page.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
