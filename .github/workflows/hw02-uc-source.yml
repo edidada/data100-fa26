@@ -1,0 +1,35 @@
+name: Inspect official UC HW02 source
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          command -v npx
+          npm install -g @playwright/cli@0.1.1
+          node "$(npm root -g)/@playwright/cli/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Inspect public Tableau view
+        run: |
+          mkdir -p output/playwright
+          playwright-cli open 'https://visualizedata.ucop.edu/t/Public/views/AdmissionsDataTable/Menu?:showVizHome=no&:embed=true'
+          playwright-cli run-code 'async page => { await page.waitForTimeout(45000); return {title:await page.title(),frames:page.frames().map(f=>f.url())}; }' | tee output/playwright/page-info.txt
+          playwright-cli snapshot | tee output/playwright/snapshot.txt
+          playwright-cli screenshot --filename=output/playwright/uc-source.png
+          playwright-cli network | tee output/playwright/network.txt
+          cp -r .playwright-cli output/playwright/cli-state
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hw02-official-uc-source-inspection
+          path: output/playwright/
