@@ -2,7 +2,7 @@ name: Inspect official UC HW02 source
 on:
   push:
     branches: [edidada/data100-hw02]
-    paths: [.github/workflows/hw02-uc-source.yml]
+    paths: [.github/workflows/hw02-uc-source.yml, validation/inspect-uc-counts.js]
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
           playwright-cli open 'https://visualizedata.ucop.edu/t/Public/views/AdmissionsDataTable/Menu?:showVizHome=no&:embed=true'
           playwright-cli run-code 'async page => { await page.waitForTimeout(45000); return {title:await page.title(),frames:page.frames().map(f=>f.url())}; }' | tee output/playwright/page-info.txt
           playwright-cli snapshot | tee output/playwright/snapshot.txt
-          playwright-cli run-code "async page => { await page.getByRole('button', {name: \"Navigate to 'FR Eth by Yr'\", exact:true}).click(); await page.waitForTimeout(20000); return {title:await page.title(),url:page.url()}; }" | tee output/playwright/counts-page.txt
+          playwright-cli run-code "$(cat validation/inspect-uc-counts.js)" | tee output/playwright/counts-page.txt
           playwright-cli snapshot | tee output/playwright/counts-snapshot.txt
           playwright-cli screenshot --filename=output/playwright/uc-source.png
           playwright-cli network | tee output/playwright/network.txt
