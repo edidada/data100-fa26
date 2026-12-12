@@ -9,5 +9,13 @@ async page => {
   await page.waitForTimeout(1000);
   await page.getByRole('menuitem', {name: 'Crosstab', exact: true}).click();
   await page.waitForTimeout(2000);
-  return {title: await page.title(), url: page.url()};
+  const dialog = page.getByRole('dialog', {name: 'Download Crosstab', exact: true});
+  await dialog.getByRole('radio', {name: 'CSV', exact: true}).check();
+  const pending = page.waitForEvent('download', {timeout: 90000});
+  await dialog.getByRole('button', {name: 'Download', exact: true}).click();
+  const download = await pending;
+  await download.saveAs('output/playwright/admitdata.csv');
+  const failure = await download.failure();
+  if (failure) throw new Error(failure);
+  return {downloaded: download.suggestedFilename(), title: await page.title(), url: page.url()};
 }
