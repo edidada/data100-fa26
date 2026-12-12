@@ -1,0 +1,13 @@
+{
+  "source": "https://visualizedata.ucop.edu/t/Public/views/AdmissionsDataTable/FREthbyYr",
+  "official_page": "https://www.universityofcalifornia.edu/about-uc/information-center/admissions-source-school",
+  "filters": {
+    "Fall term": "2025",
+    "Campus": "Berkeley",
+    "school_type": "California public high school"
+  },
+  "sheet": "FR ENR",
+  "format": "CSV (UTF-16 tab-delimited)",
+  "download_run": "48920580980",
+  "sha256": "936f283e685898178880741152c20b1f74ab56420fede34e0c46cbb5df192167"
+}
