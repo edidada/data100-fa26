@@ -9,9 +9,13 @@ tests = {k:v for k,v in original.metadata.otter.tests.items() if k != 'q4'}
 nb = nbformat.from_dict(original)
 cells = []
 for i, cell in enumerate(nb.cells):
-    if i > 86:
+    if i > 96:
         break
     cells.append(cell)
+    if i == 93:
+        plot_code = '\n'.join(line[2:] for line in cell.source.splitlines() if line.startswith('# ') and not line.startswith('# SCRATCH') and not line.startswith('# Compare'))
+        cells.append(nbformat.v4.new_code_cell(plot_code + "\nprint('HW03_Q4_SUMMARY', q4_summary.to_dicts())"))
+        cells.append(nbformat.v4.new_code_cell("import shutil; shutil.copyfile('final_viz.png', " + repr(str(root/'output/final_viz.png')) + ")"))
     if cell.cell_type != 'code':
         continue
     match = re.search(r'grader\.check\(["\']([^"\']+)["\']\)', cell.source)
