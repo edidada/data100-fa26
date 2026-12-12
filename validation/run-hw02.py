@@ -30,6 +30,10 @@ for cell in nb.cells:
 print('CDE_DUPLICATE_SCHOOL_KEYS',_school_totals.filter(pl.col('SchoolCode').is_duplicated()).group_by('SchoolCode','SchoolName').len().to_dicts())
 """))
  cells.append(cell)
+ if cell.cell_type=='code' and "q4f = (" in cell.source:
+  cells.append(nbformat.v4.new_code_cell("""print('CDE_UNMATCHED_CODES',school_translator.join(school_enrollment,on='SchoolCode',how='anti').select('school','SchoolCode','SchoolName').to_dicts())
+print('CDE_NAME_JOIN_ROWS',q4b.join(school_translator,on=['school','city','county'],how='inner').join(q4c.filter((pl.col('AggregateLevel')=='S') & (pl.col('ReportingCategory')=='TA')),on='SchoolName',how='inner').height)
+"""))
  if cell.cell_type=='code':
   match=re.search(r'grader\.check\(["\']([^"\']+)["\']\)',cell.source)
   if match and match.group(1) in tests:
